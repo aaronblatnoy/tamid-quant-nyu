@@ -6,6 +6,7 @@ Free tier only covers 1 year of history (March 2025+), so historical CL/EL
 trades can't be validated. Instead we test current market conditions.
 """
 
+import os
 import warnings
 warnings.filterwarnings("ignore")
 
@@ -19,7 +20,7 @@ from datetime import timedelta
 # ─────────────────────────────────────────────
 # CONFIG
 # ─────────────────────────────────────────────
-TOKEN = "MHp4RkpObGVTQlNCcmQ5OGVXZHNOdmkxdUpaZEhFcWFWZE5vbWFtRDZkYz0"
+TOKEN = os.environ["MARKETDATA_TOKEN"]  # your marketdata.app token; never commit it
 HEADERS = {"Authorization": f"Token {TOKEN}"}
 BASE_URL = "https://api.marketdata.app/v1"
 SPREAD_PROFIT_TARGET = 0.20

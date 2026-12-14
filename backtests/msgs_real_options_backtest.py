@@ -4,6 +4,7 @@ Uses MarketData.app API to pull actual historical bid/ask quotes.
 Tests the 2025 NBA Playoff trade with real options prices.
 """
 
+import os
 import warnings
 warnings.filterwarnings("ignore")
 
@@ -20,7 +21,7 @@ import time
 # ─────────────────────────────────────────────
 # CONFIG
 # ─────────────────────────────────────────────
-TOKEN = "MHp4RkpObGVTQlNCcmQ5OGVXZHNOdmkxdUpaZEhFcWFWZE5vbWFtRDZkYz0"
+TOKEN = os.environ["MARKETDATA_TOKEN"]  # your marketdata.app token; never commit it
 HEADERS = {"Authorization": f"Token {TOKEN}"}
 BASE_URL = "https://api.marketdata.app/v1"
 TICKER = "MSGS"
